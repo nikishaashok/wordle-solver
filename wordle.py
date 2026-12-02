@@ -38,3 +38,21 @@ print(get_colours("speed", "abide"))   # BBYBY
 
 words = ["crane", "chose", "cider", "close", "cheek", "civet", "coped", "clone"]
 print(filter_words(words, "crane", "GBBBY"))   # ['cheek', 'civet', 'coped']
+
+f = open("wordle-answers-alphabetical.txt")        # open the file
+text = f.read()              # read the whole thing into one big string
+f.close()                    # close it when done
+
+lines = text.split("\n")     # cut the string at every new line → a list
+
+def load_words(filename):
+    f = open(filename)
+    text = f.read()
+    f.close()
+
+    words = []
+    for line in text.split("\n"):
+        line = line.strip().lower()
+        if len(line) == 5:
+            words.append(line)
+    return words
